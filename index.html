@@ -179,7 +179,25 @@ img{display:block;max-width:100%}
 .card-get .src{font-family:var(--round);font-size:12px;color:var(--ink2);font-weight:700}
 
 /* ===== 結局 ===== */
-.team{width:100%;border-radius:24px;border:3px solid #fff;box-shadow:0 5px 0 var(--line);margin:4px 0 14px;background:#fff}
+.end-portrait{position:relative;width:156px;height:156px;margin:4px auto 10px}
+.end-portrait .pf{position:static;transform:none;left:auto;bottom:auto;width:156px;height:156px;margin:0}
+.scorebox{text-align:center;margin:2px 0 22px}
+.scorebox .lab{font-family:var(--round);font-weight:800;color:var(--ink2);font-size:14px;letter-spacing:.03em}
+.scorebox .big{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:4px}
+.scorebox .big b{font-family:var(--pop);color:var(--heart);font-size:68px;line-height:.9;text-shadow:0 4px 0 rgba(224,138,102,.22)}
+.scorebox .max{font-family:var(--round);font-weight:800;color:var(--ink2);font-size:22px}
+.board{display:flex;flex-direction:column;gap:12px}
+.board-form{display:flex;flex-direction:column;gap:9px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 4px 0 var(--line)}
+.board-form input,.board-form textarea{font-family:var(--cn);font-weight:600;font-size:15px;color:var(--ink);background:var(--cream);border:2.5px solid var(--outline);border-radius:12px;padding:10px 12px;width:100%;resize:vertical}
+.board-form input:focus,.board-form textarea:focus{outline:none;border-color:var(--candy)}
+.board-form input::placeholder,.board-form textarea::placeholder{color:#b9ac9c}
+.board-list{display:flex;flex-direction:column;gap:9px}
+.board-empty{text-align:center;color:var(--ink2);font-weight:700;font-size:14px;padding:10px 0}
+.bmsg{background:#fff;border:3px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:0 3px 0 var(--line)}
+.bmsg .who{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.bmsg .who b{font-weight:900;font-size:14px;color:var(--candy-d)}
+.bmsg .tx{font-size:15px;line-height:1.55;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.board-note{text-align:center;color:var(--ink2);font-weight:700;font-size:13px;background:#F6EFDC;border:2px dashed #EAD9B2;border-radius:14px;padding:12px;line-height:1.5}
 .end-badge{font-size:clamp(58px,17vw,92px);line-height:1;text-align:center;margin:0}
 .end-tier{font-family:var(--round);text-align:center;font-weight:800;font-size:clamp(26px,7vw,36px);line-height:1.1;margin:2px 0 6px;
   color:#fff;-webkit-text-stroke:2.5px var(--candy);paint-order:stroke fill;text-shadow:0 3px 0 var(--candy-d)}
@@ -253,11 +271,11 @@ img{display:block;max-width:100%}
 
   <!-- ===== 結局 ===== -->
   <section id="end" hidden>
-    <img class="team" id="teamImg" alt="小班長團隊" src="img/team.jpg">
+    <div class="end-portrait"><span class="spark s1">✦</span><span class="spark s2">♡</span><div class="pf" style="--ac:var(--mint-d)"><img src="img/banzhang.jpg" alt="資深小班長"></div></div>
     <div class="end-badge" id="eBadge">🥇</div>
     <div class="end-tier" id="eTier"></div>
     <p class="end-line" id="eLine"></p>
-    <div class="score-pill">成全值 <b id="eScore">0</b> <span>/ <span id="eMax">180</span></span></div>
+    <div class="scorebox"><span class="lab">成全值 SCORE</span><div class="big"><b id="eScore">0</b><span class="max">/ <span id="eMax">180</span></span></div></div>
 
     <div class="sec-h"><span>🎴 你蒐集的九張心法卡</span></div>
     <div class="deck" id="deck"></div>
@@ -274,17 +292,29 @@ img{display:block;max-width:100%}
       <li><span class="b">✓</span><span>心裡默念：<span class="hl">七分投入、三分觀察</span>。</span></li>
     </ul>
 
+    <div class="sec-h"><span>💬 留言板・還有什麼想提醒大家？</span></div>
+    <div class="board">
+      <div class="board-form">
+        <input id="bName" maxlength="16" placeholder="你的名字（可留空）">
+        <textarea id="bMsg" maxlength="200" rows="2" placeholder="想提醒小班長夥伴的一句話⋯"></textarea>
+        <button class="btn blue" id="bSend">送出留言 ♪</button>
+      </div>
+      <div class="board-list" id="bList"></div>
+    </div>
+
     <button class="btn mint" id="againBtn" style="margin-top:22px">再闖一次 ↻</button>
     <p class="foot">小班長手冊 2025.12 ・ 複習用互動遊戲<br>任務重點取自手冊，角色與對話為練習設計</p>
   </section>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-database.js"></script>
 <script>
 const CHARS = {
   narr:{nm:'旁白', ro:'現場', color:'var(--blue)', icon:'🌸'},
   you :{nm:'你（小班長）', ro:'本隊陪伴', color:'var(--candy)', img:'img/you.jpg'},
   ban :{nm:'小班員', ro:'你這隊的班員', color:'#EFA98C', img:'img/banyuan.jpg'},
-  dcs :{nm:'點傳師', ro:'領眾', color:'#8E79C9', img:'img/dianchuan.jpg'},
+  dcs :{nm:'點傳師', ro:'主領班', color:'#8E79C9', img:'img/dianchuan.jpg'},
   jsh :{nm:'講師', ro:'台上', color:'var(--blue-d)', img:'img/jiangshi.jpg'},
   lan :{nm:'小藍', ro:'服務志工', color:'var(--blue)', img:'img/xiaolan.jpg'},
   bz  :{nm:'資深小班長', ro:'你的夥伴', color:'var(--mint-d)', img:'img/banzhang.jpg'},
@@ -301,8 +331,7 @@ const SCENES = [
       items:[
         {t:'先把自己組內班員的名字背起來', ok:true,  f:'「不看名牌叫出姓名」，班員被喊出名字的那一刻就被接住了。(p2)'},
         {t:'事前主動找到區域班員的聯絡方式', ok:true,  f:'事前若發現有區域班員，先聯絡上、確認誰會到。(p3)'},
-        {t:'把自己的行李打包到最完美', ok:false, f:'這不是重點。你準備的是「人」，不是行李。'},
-        {t:'先跟其他小班長約好全程一起行動', ok:false, f:'地雷！小班長黏在一起＝冷落班員，這是全手冊最常提醒的。'},
+        {t:'先跟其他小班長約好要吃什麼宵夜', ok:false, f:'地雷！心思放錯了——小班長別先想著自己人聚在一起，兩天的重心是班員。'},
       ],
       card:{txt:'行前先掌握組內班員：名字・聯絡方式', src:'手冊 p.2–3'} } },
 
@@ -398,11 +427,13 @@ const SCENES = [
     ],
     challenge:{ by:'bz', type:'multi', q:'這時三位小班長要分工做哪些事？',
       items:[
-        {t:'依序抄十個名字，交給台上打字人員', ok:true,  f:'仙佛慈悲時務必分工合作。(p5)'},
+        {t:'依序抄寫名字，交給台上打字人員', ok:true,  f:'仙佛慈悲時務必分工合作。(p5)'},
         {t:'把班員照螢幕上的名字順序排好', ok:true,  f:'讓流程順暢、不卡關。(p5)'},
+        {t:'把班員拿到的聖訓拍照記錄下來', ok:true,  f:'聖訓是很好的成全線索，拍下來，日後可藉機關心、成全。(p4)'},
         {t:'陪還沒被慈悲的班員，介紹仙佛的故事', ok:true,  f:'利用時間，不讓任何人被晾在一邊。(p5)'},
         {t:'結束後帶班員向仙佛五鞠躬再回座', ok:true,  f:'慈悲結束的收尾，別忘了。(p5)'},
         {t:'三個人一起擠到台前看慈悲', ok:false, f:'地雷！小班長擠前面，後面等待的班員就沒人顧。分工，才是慈悲。'},
+        {t:'怕無聊，乾脆跟班員一起打傳說', ok:false, f:'地雷！仙佛慈悲的當下還在打手遊？分工與陪伴，才是這一刻該做的事。'},
       ],
       card:{txt:'仙佛開沙務必分工合作', src:'手冊 p.5'} } },
 
@@ -568,6 +599,48 @@ function startGame(){ state.i=0; state.line=0; state.score=0; renderScene(); sho
 buildCast();
 $('startBtn').onclick=startGame;
 $('againBtn').onclick=startGame;
+
+/* ---- 留言板（Firebase RTDB · tao-why，寫在 live-poll/xbz-quest-wall）---- */
+let boardRef=null;
+function renderBoard(arr){
+  const list=$('bList');
+  if(!arr.length){ list.innerHTML='<p class="board-empty">還沒有人留言，當第一個吧 ♡</p>'; return; }
+  list.innerHTML='';
+  arr.forEach(m=>{
+    const d=document.createElement('div'); d.className='bmsg';
+    const who=document.createElement('div'); who.className='who';
+    who.innerHTML='<span>🌱</span>';
+    const b=document.createElement('b'); b.textContent=(m.name&&m.name.trim())?m.name.trim():'小班長';
+    who.appendChild(b);
+    const tx=document.createElement('div'); tx.className='tx'; tx.textContent=m.text||'';
+    d.appendChild(who); d.appendChild(tx); list.appendChild(d);
+  });
+}
+function boardOffline(){ $('bList').innerHTML='<div class="board-note">留言板需要連線才能顯示 ✶<br>請用正式網址（GitHub Pages 連結）開啟即可留言</div>'; }
+function initBoard(){
+  try{
+    if(typeof firebase==='undefined'){ boardOffline(); return; }
+    if(!firebase.apps.length) firebase.initializeApp({apiKey:"AIzaSyAFlhG3HmDfXo33KJFnQ-k3MhWqt-Km0IY",authDomain:"tao-why.firebaseapp.com",databaseURL:"https://tao-why-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tao-why"});
+    boardRef=firebase.database().ref('live-poll/xbz-quest-wall/messages');
+    boardRef.limitToLast(100).on('value',snap=>{
+      const v=snap.val()||{};
+      const arr=Object.values(v).sort((a,b)=>(b.ts||0)-(a.ts||0));
+      renderBoard(arr);
+    }, ()=>boardOffline());
+  }catch(e){ boardOffline(); }
+}
+function sendMsg(){
+  const name=$('bName').value.trim().slice(0,16);
+  const text=$('bMsg').value.trim().slice(0,200);
+  if(!text){ $('bMsg').focus(); return; }
+  if(!boardRef){ boardOffline(); return; }
+  const btn=$('bSend'); btn.disabled=true;
+  boardRef.push({name,text,ts:Date.now()})
+    .then(()=>{ $('bMsg').value=''; btn.disabled=false; })
+    .catch(()=>{ btn.disabled=false; boardOffline(); });
+}
+$('bSend').onclick=sendMsg;
+initBoard();
 </script>
 </body>
 </html>
