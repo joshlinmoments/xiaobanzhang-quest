@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 .note li{font-size:15.5px;font-weight:700;line-height:1.5;margin:8px 0}
 
 /* ===== 按鈕 ===== */
-.btn{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;width:100%;border:3px solid #fff;
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;width:100%;border:3px solid #fff;text-decoration:none;
   border-radius:20px;font-family:var(--round);font-weight:800;font-size:19px;padding:15px 18px;color:#fff;
   background:var(--candy);outline:3px solid var(--candy-d);outline-offset:-3px;
   box-shadow:0 6px 0 var(--candy-d),0 8px 12px rgba(234,111,147,.25);transition:transform .07s,box-shadow .07s}
@@ -249,6 +249,7 @@ img{display:block;max-width:100%}
     </div>
 
     <button class="btn" id="startBtn">進入佛堂 ♪</button>
+    <a class="btn blue" href="board.html" style="margin-top:12px">💬 大家的提醒・留言板</a>
   </section>
 
   <!-- ===== 關卡 ===== -->
@@ -292,23 +293,14 @@ img{display:block;max-width:100%}
       <li><span class="b">✓</span><span>心裡默念：<span class="hl">七分投入、三分觀察</span>。</span></li>
     </ul>
 
-    <div class="sec-h"><span>💬 留言板・還有什麼想提醒大家？</span></div>
-    <div class="board">
-      <div class="board-form">
-        <input id="bName" maxlength="16" placeholder="你的名字（可留空）">
-        <textarea id="bMsg" maxlength="200" rows="2" placeholder="想提醒小班長夥伴的一句話⋯"></textarea>
-        <button class="btn blue" id="bSend">送出留言 ♪</button>
-      </div>
-      <div class="board-list" id="bList"></div>
-    </div>
+    <div class="sec-h"><span>💬 還有什麼想提醒大家？</span></div>
+    <a class="btn blue" href="board.html">到留言板・留下你的提醒 ♪</a>
 
-    <button class="btn mint" id="againBtn" style="margin-top:22px">再闖一次 ↻</button>
+    <button class="btn mint" id="againBtn" style="margin-top:12px">再闖一次 ↻</button>
     <p class="foot">小班長手冊 2025.12 ・ 複習用互動遊戲<br>任務重點取自手冊，角色與對話為練習設計</p>
   </section>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-database.js"></script>
 <script>
 const CHARS = {
   narr:{nm:'旁白', ro:'現場', color:'var(--blue)', icon:'🌸'},
@@ -599,48 +591,6 @@ function startGame(){ state.i=0; state.line=0; state.score=0; renderScene(); sho
 buildCast();
 $('startBtn').onclick=startGame;
 $('againBtn').onclick=startGame;
-
-/* ---- 留言板（Firebase RTDB · tao-why，寫在 live-poll/xbz-quest-wall）---- */
-let boardRef=null;
-function renderBoard(arr){
-  const list=$('bList');
-  if(!arr.length){ list.innerHTML='<p class="board-empty">還沒有人留言，當第一個吧 ♡</p>'; return; }
-  list.innerHTML='';
-  arr.forEach(m=>{
-    const d=document.createElement('div'); d.className='bmsg';
-    const who=document.createElement('div'); who.className='who';
-    who.innerHTML='<span>🌱</span>';
-    const b=document.createElement('b'); b.textContent=(m.name&&m.name.trim())?m.name.trim():'小班長';
-    who.appendChild(b);
-    const tx=document.createElement('div'); tx.className='tx'; tx.textContent=m.text||'';
-    d.appendChild(who); d.appendChild(tx); list.appendChild(d);
-  });
-}
-function boardOffline(){ $('bList').innerHTML='<div class="board-note">留言板需要連線才能顯示 ✶<br>請用正式網址（GitHub Pages 連結）開啟即可留言</div>'; }
-function initBoard(){
-  try{
-    if(typeof firebase==='undefined'){ boardOffline(); return; }
-    if(!firebase.apps.length) firebase.initializeApp({apiKey:"AIzaSyAFlhG3HmDfXo33KJFnQ-k3MhWqt-Km0IY",authDomain:"tao-why.firebaseapp.com",databaseURL:"https://tao-why-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tao-why"});
-    boardRef=firebase.database().ref('live-poll/xbz-quest-wall/messages');
-    boardRef.limitToLast(100).on('value',snap=>{
-      const v=snap.val()||{};
-      const arr=Object.values(v).sort((a,b)=>(b.ts||0)-(a.ts||0));
-      renderBoard(arr);
-    }, ()=>boardOffline());
-  }catch(e){ boardOffline(); }
-}
-function sendMsg(){
-  const name=$('bName').value.trim().slice(0,16);
-  const text=$('bMsg').value.trim().slice(0,200);
-  if(!text){ $('bMsg').focus(); return; }
-  if(!boardRef){ boardOffline(); return; }
-  const btn=$('bSend'); btn.disabled=true;
-  boardRef.push({name,text,ts:Date.now()})
-    .then(()=>{ $('bMsg').value=''; btn.disabled=false; })
-    .catch(()=>{ btn.disabled=false; boardOffline(); });
-}
-$('bSend').onclick=sendMsg;
-initBoard();
 </script>
 </body>
 </html>

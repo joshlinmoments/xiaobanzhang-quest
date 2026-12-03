@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>留言板 · 小班長任務</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 留言板獨立頁：沿用小班長任務 日系 Q 版配色與按鈕 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Mochiy+Pop+One&family=Yomogi&display=swap');
+
+:root{
+  color-scheme: light;
+  --cream:#FBF7ED;
+  --ink:#5E5349; --ink2:#948577; --line:#E6DDCB; --outline:#CDBEA4;
+  --candy:#63AB9B; --candy-d:#48897B; --blue:#7FA9C8; --blue-d:#5A84A6;
+  --mint:#9CC9A9; --mint-d:#5FA07B; --butter:#E7C473; --butter-d:#CAA043;
+  --heart:#E08A66;
+  --cn:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --round:"M PLUS Rounded 1c","Noto Sans TC",sans-serif;
+  --pop:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;
+  --hand:"Yomogi",cursive;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--cn);color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 15% 0%, #F7F1DF 0%, rgba(247,241,223,0) 55%),
+    linear-gradient(180deg,#D7E7E2 0%,#ECEADF 42%,#E2E9ED 100%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle,#ffffff 2px,transparent 3px),
+    radial-gradient(circle,#ffffff 2px,transparent 3px);
+  background-size:120px 120px,90px 90px;background-position:0 0,40px 60px;opacity:.5}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:22px 46px;min-height:100%}
+img{display:block;max-width:100%}
+.hl{background:var(--butter);color:#6a5326;padding:1px .2em;border-radius:6px;font-weight:800}
+.hl-b{color:var(--blue-d);font-weight:900}
+
+/* 回首頁小鈕 */
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:var(--round);font-weight:800;font-size:14px;
+  color:var(--candy-d);background:#fff;border:2.5px solid var(--outline);border-radius:99px;padding:7px 15px;box-shadow:0 3px 0 var(--line)}
+.back:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+
+/* 標題 */
+.badge-top{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2.5px solid var(--outline);
+  border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;color:var(--candy-d);box-shadow:0 3px 0 var(--line);margin-top:16px}
+.title{font-family:var(--round);font-weight:800;font-size:clamp(30px,8vw,40px);line-height:1.1;margin:12px 0 4px;
+  color:#fff;-webkit-text-stroke:2.5px var(--candy);paint-order:stroke fill;text-shadow:0 4px 0 var(--candy-d)}
+.sub{font-family:var(--hand);font-size:18px;color:var(--blue-d);margin:0 0 18px;line-height:1.5}
+
+/* 按鈕 */
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;width:100%;border:3px solid #fff;text-decoration:none;
+  border-radius:20px;font-family:var(--round);font-weight:800;font-size:19px;padding:15px 18px;color:#fff;
+  background:var(--candy);outline:3px solid var(--candy-d);outline-offset:-3px;
+  box-shadow:0 6px 0 var(--candy-d),0 8px 12px rgba(99,171,155,.25);transition:transform .07s,box-shadow .07s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--candy-d)}
+.btn:disabled{filter:grayscale(.5) opacity(.6);cursor:not-allowed;box-shadow:0 6px 0 var(--candy-d)}
+.btn.blue{background:var(--blue);outline-color:var(--blue-d);box-shadow:0 6px 0 var(--blue-d),0 8px 12px rgba(91,166,216,.25)}
+.btn.blue:active{box-shadow:0 1px 0 var(--blue-d)}
+.btn.mint{background:var(--mint);outline-color:var(--mint-d);box-shadow:0 6px 0 var(--mint-d),0 8px 12px rgba(89,195,151,.25)}
+.btn.mint:active{box-shadow:0 1px 0 var(--mint-d)}
+
+/* 留言板 */
+.board{display:flex;flex-direction:column;gap:12px}
+.board-form{display:flex;flex-direction:column;gap:9px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 4px 0 var(--line)}
+.board-form input,.board-form textarea{font-family:var(--cn);font-weight:600;font-size:15px;color:var(--ink);background:var(--cream);border:2.5px solid var(--outline);border-radius:12px;padding:10px 12px;width:100%;resize:vertical}
+.board-form input:focus,.board-form textarea:focus{outline:none;border-color:var(--candy)}
+.board-form input::placeholder,.board-form textarea::placeholder{color:#b9ac9c}
+.board-count{display:flex;align-items:center;gap:7px;font-family:var(--round);font-weight:800;font-size:13px;color:var(--ink2);margin:20px 2px 4px}
+.board-count b{font-family:var(--pop);color:var(--candy-d);font-size:16px}
+.board-list{display:flex;flex-direction:column;gap:9px}
+.board-empty{text-align:center;color:var(--ink2);font-weight:700;font-size:14px;padding:16px 0}
+.bmsg{background:#fff;border:3px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:0 3px 0 var(--line)}
+.bmsg .who{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.bmsg .who b{font-weight:900;font-size:14px;color:var(--candy-d)}
+.bmsg .tx{font-size:15px;line-height:1.55;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.board-note{text-align:center;color:var(--ink2);font-weight:700;font-size:13px;background:#F6EFDC;border:2px dashed #EAD9B2;border-radius:14px;padding:14px;line-height:1.6}
+.foot{color:var(--ink2);font-size:12px;text-align:center;margin-top:26px;line-height:1.6;font-family:var(--round);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 回任務首頁</a>
+
+  <span class="badge-top">🌸 小班長任務 · 共同提醒牆</span>
+  <h1 class="title">💬 留言板</h1>
+  <p class="sub">看看夥伴們的提醒，<br>也留下你想對小班長說的一句話 ♡</p>
+
+  <div class="board">
+    <div class="board-form">
+      <input id="bName" maxlength="16" placeholder="你的名字（可留空）">
+      <textarea id="bMsg" maxlength="200" rows="3" placeholder="想提醒小班長夥伴的一句話⋯"></textarea>
+      <button class="btn blue" id="bSend">送出留言 ♪</button>
+    </div>
+    <div class="board-count" id="bCount" hidden><span>🌱</span><span>目前有 <b id="bNum">0</b> 則提醒</span></div>
+    <div class="board-list" id="bList"></div>
+  </div>
+
+  <a class="btn mint" href="index.html" style="margin-top:22px">← 回任務首頁</a>
+  <p class="foot">小班長手冊 2025.12 ・ 複習用互動遊戲<br>留言公開給所有拿到連結的夥伴</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-database.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let boardRef=null;
+function renderBoard(arr){
+  const list=$('bList'), cnt=$('bCount'), num=$('bNum');
+  num.textContent=arr.length; cnt.hidden=arr.length===0;
+  if(!arr.length){ list.innerHTML='<p class="board-empty">還沒有人留言，當第一個吧 ♡</p>'; return; }
+  list.innerHTML='';
+  arr.forEach(m=>{
+    const d=document.createElement('div'); d.className='bmsg';
+    const who=document.createElement('div'); who.className='who';
+    who.innerHTML='<span>🌱</span>';
+    const b=document.createElement('b'); b.textContent=(m.name&&m.name.trim())?m.name.trim():'小班長';
+    who.appendChild(b);
+    const tx=document.createElement('div'); tx.className='tx'; tx.textContent=m.text||'';
+    d.appendChild(who); d.appendChild(tx); list.appendChild(d);
+  });
+}
+function boardOffline(){ $('bList').innerHTML='<div class="board-note">留言板需要連線才能顯示 ✶<br>請用正式網址（GitHub Pages 連結）開啟即可留言</div>'; }
+function initBoard(){
+  try{
+    if(typeof firebase==='undefined'){ boardOffline(); return; }
+    if(!firebase.apps.length) firebase.initializeApp({apiKey:"AIzaSyAFlhG3HmDfXo33KJFnQ-k3MhWqt-Km0IY",authDomain:"tao-why.firebaseapp.com",databaseURL:"https://tao-why-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tao-why"});
+    boardRef=firebase.database().ref('live-poll/xbz-quest-wall/messages');
+    boardRef.limitToLast(100).on('value',snap=>{
+      const v=snap.val()||{};
+      const arr=Object.values(v).sort((a,b)=>(b.ts||0)-(a.ts||0));
+      renderBoard(arr);
+    }, ()=>boardOffline());
+  }catch(e){ boardOffline(); }
+}
+function sendMsg(){
+  const name=$('bName').value.trim().slice(0,16);
+  const text=$('bMsg').value.trim().slice(0,200);
+  if(!text){ $('bMsg').focus(); return; }
+  if(!boardRef){ boardOffline(); return; }
+  const btn=$('bSend'); btn.disabled=true;
+  boardRef.push({name,text,ts:Date.now()})
+    .then(()=>{ $('bMsg').value=''; btn.disabled=false; $('bMsg').focus(); })
+    .catch(()=>{ btn.disabled=false; boardOffline(); });
+}
+$('bSend').onclick=sendMsg;
+initBoard();
+</script>
+</body>
+</html>
