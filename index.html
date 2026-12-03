@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小班長任務</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 日系可愛 Q版 VN 風：天空粉彩漸層底 × 奶油圓角對話框 × 糖果貼紙按鈕 × Q版角色立繪。單一明亮主題（committed light）。 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Mochiy+Pop+One&family=Yomogi&display=swap');
+
+:root{
+  color-scheme: light;
+  --sky:#DCE9E6; --sky2:#EFF4F1; --pink:#D7E5DF; --pink2:#EDF3F0; --cream:#FBF7ED;
+  --ink:#5E5349; --ink2:#948577; --line:#E6DDCB; --outline:#CDBEA4;
+  --candy:#63AB9B; --candy-d:#48897B; --blue:#7FA9C8; --blue-d:#5A84A6;
+  --mint:#9CC9A9; --mint-d:#5FA07B; --butter:#E7C473; --butter-d:#CAA043;
+  --heart:#E08A66; --good:#5FA98B; --bad:#D9826A; --warn:#E0B24E;
+  --cn:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --round:"M PLUS Rounded 1c","Noto Sans TC",sans-serif;
+  --pop:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;
+  --hand:"Yomogi",cursive;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--cn);color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 15% 0%, #F7F1DF 0%, rgba(247,241,223,0) 55%),
+    linear-gradient(180deg,#D7E7E2 0%,#ECEADF 42%,#E2E9ED 100%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+/* 背景飄浮小裝飾 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle,#ffffff 2px,transparent 3px),
+    radial-gradient(circle,#ffffff 2px,transparent 3px);
+  background-size:120px 120px,90px 90px;background-position:0 0,40px 60px;opacity:.5}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:22px 46px;min-height:100%}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+
+.hand{font-family:var(--hand)}
+.hl{background:var(--butter);color:#6a5326;padding:1px .2em;border-radius:6px;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-p{color:var(--candy-d);font-weight:900}
+.hl-b{color:var(--blue-d);font-weight:900}
+
+/* ===== 開始畫面 ===== */
+.badge-top{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2.5px solid var(--outline);
+  border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;color:var(--candy-d);box-shadow:0 3px 0 var(--line)}
+.hero-title{font-family:var(--round);font-weight:800;font-size:clamp(46px,13vw,74px);line-height:1;letter-spacing:.01em;margin:14px 0 2px;
+  color:#fff;-webkit-text-stroke:3px var(--candy);paint-order:stroke fill;
+  text-shadow:0 5px 0 var(--candy-d),0 7px 10px rgba(234,111,147,.3)}
+.hero-sub{font-family:var(--hand);font-size:clamp(26px,7vw,38px);color:var(--blue-d);margin:4px 0 16px;transform:rotate(-3deg);display:inline-block}
+.bubble{background:#fff;border:3px solid var(--outline);border-radius:22px;padding:16px 18px;box-shadow:0 5px 0 var(--line);margin:8px 0 18px;position:relative}
+.bubble .big{font-size:clamp(18px,5vw,22px);font-weight:900;line-height:1.5;margin:0}
+.bubble .small{color:var(--ink2);margin:10px 0 0;font-size:14.5px;line-height:1.65;font-weight:500}
+.cast{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;margin:0 -2px;scroll-snap-type:x proximity}
+.cast .c{flex:0 0 auto;width:78px;text-align:center;scroll-snap-align:start}
+.cast .c .av{width:70px;height:70px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--ac,var(--candy));margin:0 auto 6px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.cast .c b{display:block;font-size:13px;font-weight:900}
+.cast .c small{display:block;font-family:var(--round);font-size:11px;color:var(--ink2);font-weight:700}
+.note{background:#F6EFDC;border:3px solid #EAD9B2;border-radius:20px;padding:15px 17px 17px;margin:6px 0 20px}
+.note .lab{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:14px;color:#B4904E;margin-bottom:10px}
+.note ol{margin:0;padding-left:1.15em}
+.note li{font-size:15.5px;font-weight:700;line-height:1.5;margin:8px 0}
+
+/* ===== 按鈕 ===== */
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;width:100%;border:3px solid #fff;
+  border-radius:20px;font-family:var(--round);font-weight:800;font-size:19px;padding:15px 18px;color:#fff;
+  background:var(--candy);outline:3px solid var(--candy-d);outline-offset:-3px;
+  box-shadow:0 6px 0 var(--candy-d),0 8px 12px rgba(234,111,147,.25);transition:transform .07s,box-shadow .07s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--candy-d)}
+.btn:disabled{filter:grayscale(.5) opacity(.6);cursor:not-allowed;box-shadow:0 6px 0 var(--candy-d)}
+.btn:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 4px var(--candy),0 6px 0 var(--candy-d)}
+.btn.blue{background:var(--blue);outline-color:var(--blue-d);box-shadow:0 6px 0 var(--blue-d),0 8px 12px rgba(91,166,216,.25)}
+.btn.blue:active{box-shadow:0 1px 0 var(--blue-d)}
+.btn.mint{background:var(--mint);outline-color:var(--mint-d);box-shadow:0 6px 0 var(--mint-d),0 8px 12px rgba(89,195,151,.25)}
+.btn.mint:active{box-shadow:0 1px 0 var(--mint-d)}
+
+/* ===== HUD ===== */
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;padding:8px 0 10px;
+  background:linear-gradient(180deg,#DFEAE5 70%,rgba(223,234,229,0))}
+.hud-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2.5px solid var(--outline);border-radius:99px;
+  padding:5px 12px;box-shadow:0 3px 0 var(--line)}
+.pill .n{font-family:var(--pop);color:var(--candy-d);font-size:16px;line-height:1}
+.pill .lab{font-family:var(--round);font-weight:800;font-size:12px;color:var(--ink2)}
+.pill.heart{border-color:#FFC2D2}
+.pill.heart .ic{font-size:15px}
+.pill.heart .n{color:var(--heart)}
+.mood{font-size:22px;line-height:1}
+.meter{margin-top:8px;height:14px;border-radius:99px;background:#fff;border:2.5px solid var(--outline);overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.meter>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--butter),var(--candy),var(--heart));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+/* ===== 章節標 ===== */
+.chapter{text-align:center;margin:14px 0 10px}
+.chapter .en{font-family:var(--hand);color:var(--blue-d);font-size:15px}
+.chapter .t{font-family:var(--round);font-weight:800;font-size:clamp(23px,6vw,30px);line-height:1.15;margin:2px 0 0}
+
+/* ===== VN：立繪舞台 + 對話框 ===== */
+.stage{position:relative;height:180px;border-radius:26px;margin-bottom:-18px;overflow:hidden;
+  background:linear-gradient(180deg,#E8F1EF 0%,#F4EEDE 100%);border:3px solid #fff;box-shadow:0 4px 0 var(--line) inset}
+.stage::before{content:"";position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:140px;height:26px;border-radius:50%;background:rgba(109,91,78,.12)}
+.pf{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;
+  overflow:hidden;background:#fff;border:4px solid var(--ac,var(--candy));box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.pf img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.pf-emoji{width:100%;height:100%;display:grid;place-items:center;font-size:58px;background:#fff}
+.spark{position:absolute;font-size:20px;opacity:.9;animation:tw 2.4s ease-in-out infinite}
+.spark.s1{top:18px;left:26px;color:var(--butter)}
+.spark.s2{top:30px;right:30px;color:var(--candy);animation-delay:.8s}
+@keyframes tw{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.25);opacity:1}}
+
+.talk{position:relative;background:var(--cream);border:3px solid var(--outline);border-radius:24px;padding:26px 17px 18px;box-shadow:0 6px 0 var(--line);z-index:2}
+.nametab{position:absolute;top:-16px;left:18px;display:inline-flex;align-items:baseline;gap:8px;
+  background:var(--ac,var(--candy));color:#fff;border:3px solid #fff;border-radius:99px;padding:5px 16px;
+  font-weight:900;font-size:15.5px;box-shadow:0 3px 6px rgba(0,0,0,.12)}
+.nametab small{font-family:var(--round);font-weight:700;font-size:11px;opacity:.9}
+.dialog{font-size:17px;line-height:1.75;min-height:3.2em;margin:4px 0 14px;font-weight:500}
+.dialog .stagedir{color:var(--ink2)}
+.cont{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer;border:3px solid #fff;border-radius:16px;
+  font-family:var(--round);font-weight:800;font-size:16px;padding:12px;color:#fff;background:var(--butter);outline:3px solid var(--butter-d);outline-offset:-3px;
+  box-shadow:0 5px 0 var(--butter-d);transition:transform .07s,box-shadow .07s}
+.cont:active{transform:translateY(4px);box-shadow:0 1px 0 var(--butter-d)}
+
+/* 問題 */
+.qtag{display:inline-flex;align-items:center;gap:7px;font-family:var(--round);font-weight:800;font-size:12.5px;color:var(--candy-d);
+  background:#fff;border:2px solid var(--pink);border-radius:99px;padding:4px 11px;margin-bottom:11px}
+.q{font-size:18px;font-weight:900;line-height:1.5;margin:0 0 14px}
+
+/* 單選 */
+.choices{display:flex;flex-direction:column;gap:11px}
+.choice{position:relative;display:block;width:100%;text-align:left;cursor:pointer;background:#fff;color:var(--ink);
+  border:3px solid var(--line);border-radius:18px;padding:13px 14px 13px 46px;font-size:15.5px;line-height:1.5;font-weight:700;font-family:var(--cn);
+  box-shadow:0 4px 0 var(--line);transition:transform .07s,box-shadow .07s,border-color .14s,background .14s}
+.choice .key{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;
+  background:var(--pink2);border:2px solid var(--pink);display:grid;place-items:center;font-family:var(--pop);font-size:13px;color:var(--candy-d)}
+.choice:hover{border-color:var(--candy)}
+.choice:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.choice:focus-visible{outline:3px solid var(--candy);outline-offset:2px}
+.choices.locked .choice{cursor:default;box-shadow:none;transform:none}
+.choice.dim{opacity:.45}
+.choice.good{border-color:var(--good);background:#EBFaf3}
+.choice.good .key{background:var(--good);border-color:var(--good);color:#fff}
+.choice.bad{border-color:var(--bad);background:#FFF0F0}
+.choice.bad .key{background:var(--bad);border-color:var(--bad);color:#fff}
+
+/* 複選（勾選題） */
+.checks{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.chk{position:relative;display:flex;gap:11px;align-items:flex-start;cursor:pointer;background:#fff;border:3px solid var(--line);border-radius:16px;
+  padding:12px 13px;font-size:15px;line-height:1.45;font-weight:700;box-shadow:0 3px 0 var(--line);transition:border-color .12s,background .12s,box-shadow .07s,transform .07s}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk .box{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:2.5px solid var(--outline);background:var(--cream);display:grid;place-items:center;font-size:16px;color:transparent;transition:all .12s;margin-top:1px}
+.chk:hover{border-color:var(--blue)}
+.chk:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.chk.on{border-color:var(--blue);background:#EAF7FF}
+.chk.on .box{background:var(--blue);border-color:var(--blue);color:#fff}
+.checks.locked .chk{cursor:default;box-shadow:none}
+.chk.r-hit{border-color:var(--good);background:#EBFaf3}
+.chk.r-hit .box{background:var(--good);border-color:var(--good);color:#fff}
+.chk.r-miss{border-color:var(--warn);background:#FFF8E6}
+.chk.r-miss .box{background:var(--warn);border-color:var(--warn);color:#fff}
+.chk.r-wrong{border-color:var(--bad);background:#FFF0F0}
+.chk.r-wrong .box{background:var(--bad);border-color:var(--bad);color:#fff}
+.chk .note2{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--ink2);line-height:1.55}
+.chk .tag{font-family:var(--round);font-weight:800;font-size:11px;margin-right:6px}
+.tag-hit{color:var(--mint-d)} .tag-miss{color:var(--butter-d)} .tag-wrong{color:var(--bad)}
+
+/* 回饋 */
+.fb{margin-top:16px;animation:pop .34s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+.verdict{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:15px;padding:7px 15px;border-radius:99px;border:3px solid #fff;color:#fff;margin-bottom:11px;box-shadow:0 3px 6px rgba(0,0,0,.1)}
+.verdict.good{background:var(--good)} .verdict.ok{background:var(--warn)} .verdict.bad{background:var(--bad)}
+.fb .delta{display:inline-flex;align-items:center;gap:4px;font-family:var(--round);font-weight:800;margin-left:8px;color:var(--heart);font-size:14px}
+.fb p.exp{font-size:15px;line-height:1.7;margin:0 0 15px;font-weight:500}
+.card-get{display:flex;gap:11px;align-items:center;background:var(--pink2);border:3px dashed var(--candy);border-radius:18px;padding:12px 14px;margin-bottom:16px}
+.card-get .ico{font-size:24px}
+.card-get .lab{font-family:var(--round);font-weight:800;font-size:11px;color:var(--candy-d)}
+.card-get .txt{font-weight:900;font-size:15px;line-height:1.4;margin:3px 0 2px}
+.card-get .src{font-family:var(--round);font-size:12px;color:var(--ink2);font-weight:700}
+
+/* ===== 結局 ===== */
+.team{width:100%;border-radius:24px;border:3px solid #fff;box-shadow:0 5px 0 var(--line);margin:4px 0 14px;background:#fff}
+.end-badge{font-size:clamp(58px,17vw,92px);line-height:1;text-align:center;margin:0}
+.end-tier{font-family:var(--round);text-align:center;font-weight:800;font-size:clamp(26px,7vw,36px);line-height:1.1;margin:2px 0 6px;
+  color:#fff;-webkit-text-stroke:2.5px var(--candy);paint-order:stroke fill;text-shadow:0 3px 0 var(--candy-d)}
+.end-line{text-align:center;font-size:16px;line-height:1.55;font-weight:700;margin:0 auto 16px;max-width:30ch}
+.score-pill{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:0 auto 22px;
+  background:#fff;border:3px solid var(--outline);border-radius:99px;padding:8px 20px;box-shadow:0 4px 0 var(--line);font-family:var(--round);font-weight:800;color:var(--ink2)}
+.score-pill b{font-family:var(--pop);color:var(--heart);font-size:20px}
+.sec-h{display:flex;align-items:center;gap:9px;font-family:var(--round);font-weight:800;font-size:14px;color:var(--candy-d);margin:24px 0 12px}
+.sec-h::before,.sec-h::after{content:"";height:3px;flex:1;background:var(--pink);border-radius:9px}
+.sec-h span{flex:0 0 auto}
+.deck{display:flex;flex-direction:column;gap:9px}
+.mini{display:flex;gap:11px;align-items:center;background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 13px;box-shadow:0 3px 0 var(--line)}
+.mini .n{font-family:var(--pop);color:var(--candy);font-size:15px;min-width:26px}
+.mini .m{font-weight:900;font-size:14.5px;line-height:1.4}
+.mini .m small{display:block;color:var(--ink2);font-family:var(--round);font-weight:700;margin-top:2px}
+.creed{background:linear-gradient(180deg,#E9F1EF,#F5EFDF);border:3px solid #fff;border-radius:24px;padding:22px 20px;margin:22px 0 8px;text-align:center;box-shadow:0 5px 0 var(--line)}
+.creed .q{font-family:var(--hand);color:var(--candy-d);font-size:26px;line-height:1.1;margin-bottom:10px}
+.creed p{font-size:17px;font-weight:900;line-height:1.55;margin:0}
+.reminders{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.reminders li{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.5;font-weight:800;
+  background:#fff;border:3px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:0 3px 0 var(--line)}
+.reminders .b{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-items:center;font-size:14px}
+.foot{color:var(--ink2);font-size:12px;text-align:center;margin-top:26px;line-height:1.6;font-family:var(--round);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 開始 ===== -->
+  <section id="start">
+    <span class="badge-top">🌸 兩天法會 · 9 關 · 對話 RPG</span>
+    <h1 class="hero-title">小班長任務</h1>
+    <div class="hero-sub">Squad Leader Quest</div>
+
+    <div class="bubble">
+      <p class="big">你不是帶活動的人，<br>你是班員兩天後<span class="hl">唯一記得</span>的那個人 ♡</p>
+      <p class="small">走進佛堂，和班員、點傳師、講師、小藍一起把兩天重新走一遍。有些題單選，有些要你<span class="hl-b">勾出「當下該做的每一件事」</span>喔！</p>
+    </div>
+
+    <div class="cast" id="cast"></div>
+
+    <div class="note">
+      <div class="lab">🎀 出發前，先問自己三題</div>
+      <ol>
+        <li>為什麼要開青年班？對班員的影響是什麼？</li>
+        <li>我為什麼要當小班長？</li>
+        <li>我想在這兩天，收穫什麼？</li>
+      </ol>
+    </div>
+
+    <button class="btn" id="startBtn">進入佛堂 ♪</button>
+  </section>
+
+  <!-- ===== 關卡 ===== -->
+  <section id="stage-sec" hidden>
+    <div class="hud">
+      <div class="hud-row">
+        <span class="pill"><span class="lab">第</span><span class="n" id="qCur">1</span><span class="lab">/ <span id="qTot">9</span> 關</span></span>
+        <span class="pill heart"><span class="mood" id="mood">🙂</span><span class="ic">💗</span><span class="n" id="pct">—</span></span>
+      </div>
+      <div class="meter"><i id="meterFill"></i></div>
+    </div>
+
+    <div class="chapter">
+      <div class="en" id="chEn"></div>
+      <div class="t" id="chTitle"></div>
+    </div>
+
+    <div id="vn"></div>
+  </section>
+
+  <!-- ===== 結局 ===== -->
+  <section id="end" hidden>
+    <img class="team" id="teamImg" alt="小班長團隊" src="img/team.jpg">
+    <div class="end-badge" id="eBadge">🥇</div>
+    <div class="end-tier" id="eTier"></div>
+    <p class="end-line" id="eLine"></p>
+    <div class="score-pill">成全值 <b id="eScore">0</b> <span>/ <span id="eMax">180</span></span></div>
+
+    <div class="sec-h"><span>🎴 你蒐集的九張心法卡</span></div>
+    <div class="deck" id="deck"></div>
+
+    <div class="creed">
+      <div class="q">Be the one they remember ♡</div>
+      <p>班員會忘記上了什麼課，<br>但會記得<span class="hl">一直在旁邊的你</span>。</p>
+    </div>
+
+    <div class="sec-h"><span>✨ 今晚上場前，記住三件事</span></div>
+    <ul class="reminders">
+      <li><span class="b">✓</span><span>把<span class="hl-b">名單背起來</span>，做到不看名牌叫出姓名。</span></li>
+      <li><span class="b">✓</span><span>進場前<span class="hl-b">同組先開賴群</span>，確認誰還沒拿到名牌。</span></li>
+      <li><span class="b">✓</span><span>心裡默念：<span class="hl">七分投入、三分觀察</span>。</span></li>
+    </ul>
+
+    <button class="btn mint" id="againBtn" style="margin-top:22px">再闖一次 ↻</button>
+    <p class="foot">小班長手冊 2025.12 ・ 複習用互動遊戲<br>任務重點取自手冊，角色與對話為練習設計</p>
+  </section>
+</div>
+
+<script>
+const CHARS = {
+  narr:{nm:'旁白', ro:'現場', color:'var(--blue)', icon:'🌸'},
+  you :{nm:'你（小班長）', ro:'本隊陪伴', color:'var(--candy)', img:'img/you.jpg'},
+  ban :{nm:'小班員', ro:'你這隊的班員', color:'#EFA98C', img:'img/banyuan.jpg'},
+  dcs :{nm:'點傳師', ro:'領眾', color:'#8E79C9', img:'img/dianchuan.jpg'},
+  jsh :{nm:'講師', ro:'台上', color:'var(--blue-d)', img:'img/jiangshi.jpg'},
+  lan :{nm:'小藍', ro:'服務志工', color:'var(--blue)', img:'img/xiaolan.jpg'},
+  bz  :{nm:'資深小班長', ro:'你的夥伴', color:'var(--mint-d)', img:'img/banzhang.jpg'},
+};
+
+const SCENES = [
+  { en:'The Night Before', title:'序章・報到前一晚',
+    script:[
+      ['narr','法會前一晚，賴群跳出一則訊息。'],
+      ['dcs','明天就要見到班員了，名單我傳到群組囉。'],
+      ['dcs','記住——班員對這場法會的第一印象，從<b>你準備的程度</b>開始。'],
+    ],
+    challenge:{ by:'you', type:'multi', q:'報到前，你要先完成哪些準備？',
+      items:[
+        {t:'先把自己組內班員的名字背起來', ok:true,  f:'「不看名牌叫出姓名」，班員被喊出名字的那一刻就被接住了。(p2)'},
+        {t:'事前主動找到區域班員的聯絡方式', ok:true,  f:'事前若發現有區域班員，先聯絡上、確認誰會到。(p3)'},
+        {t:'把自己的行李打包到最完美', ok:false, f:'這不是重點。你準備的是「人」，不是行李。'},
+        {t:'先跟其他小班長約好全程一起行動', ok:false, f:'地雷！小班長黏在一起＝冷落班員，這是全手冊最常提醒的。'},
+      ],
+      card:{txt:'行前先掌握組內班員：名字・聯絡方式', src:'手冊 p.2–3'} } },
+
+  { en:'Check-in Night', title:'報到當晚・回到寢室',
+    script:[
+      ['narr','晚上報到結束，你帶著班員回到寢室。'],
+      ['ban','<span class="stagedir">（放下行李，有點拘謹地坐在床邊，不太敢講話。）</span>'],
+      ['narr','氣氛有點生疏。這一晚，決定了班員對「家」的第一印象。'],
+    ],
+    challenge:{ by:'you', type:'multi', q:'進寢室後，你要做哪些事？',
+      items:[
+        {t:'帶大家互加 line、開同組賴群', ok:true,  f:'群組是之後成全的通道，先把彼此連上線。(p2)'},
+        {t:'確認每個人都有棉被、夠不夠暖', ok:true,  f:'有缺或問題要馬上回報班務長。(p2)'},
+        {t:'約定就寢、起床時間與內務', ok:true,  f:'折棉被、排行李、放好鞋子，約好作息。(p2)'},
+        {t:'自己先鋪好床、累了先睡', ok:false, f:'地雷！班員先，你最後。你先睡，班員就各自孤單。'},
+      ],
+      card:{txt:'報到當晚清單：賴群・棉被・作息', src:'手冊 p.2'} } },
+
+  { en:'Breakfast', title:'第一天・早餐',
+    script:[
+      ['narr','早餐時間，小藍志工在前面幫大家打菜。'],
+      ['lan','來～今天素食很豐盛，慢慢夾！'],
+      ['narr','你正要坐下，隔壁隊的學長笑著招手，叫你過去一起吃。'],
+    ],
+    challenge:{ by:'you', type:'single', q:'你會怎麼做？',
+      options:[
+        {t:'過去跟學長坐，才吃個飯而已嘛。', v:'bad', s:4, f:'這是全手冊重複最多次的地雷——小班長一聚在一起，班員立刻變邊緣人。'},
+        {t:'「謝謝學長，我要陪班員！」坐回自己這桌。', v:'good', s:20, f:'正解。和組員一起用餐，不要跑去跟其他認識的人吃。你坐哪，班員的安全感就在哪。(p3)'},
+        {t:'自己先裝好先開動，等班員自己來。', v:'ok', s:10, f:'方向對但順序反了——讓班員先用餐，別自己先吃自己的。(p3)'},
+      ],
+      card:{txt:'陪班員吃飯・不自成一團', src:'手冊 p.3'} } },
+
+  { en:'Class', title:'第一天・上午',
+    script:[
+      ['narr','上午的課開始，講師在台上帶動氣氛。'],
+      ['jsh','來，分組玩個遊戲，大家放鬆一下！'],
+      ['narr','全隊玩到笑成一團，氣氛超嗨、超熱鬧。'],
+    ],
+    challenge:{ by:'you', type:'single', q:'這一刻，你的注意力放在哪？',
+      options:[
+        {t:'難得這麼嗨，整個人玩到最 high！', v:'bad', s:4, f:'全隊都開心時，最容易漏掉那個笑得勉強、默默退到後面的人。'},
+        {t:'一邊陪玩，一邊用眼角掃一圈誰沒跟上。', v:'good', s:20, f:'正解。七分投入三分觀察，隨時有警覺，尤其在班員都很投入時。(p1)'},
+        {t:'低頭把每個人的表現記在小本子上。', v:'ok', s:10, f:'記錄是對的（成全線索），但別只顧記而忘了陪。(p4)'},
+      ],
+      card:{txt:'七分投入・三分觀察', src:'手冊 p.1'} } },
+
+  { en:'The Reflection', title:'第一天・感性時刻',
+    script:[
+      ['narr','晚會後，講師帶大家掃 QR、靜下心寫下剛剛的感受。'],
+      ['jsh','有感覺才記錄，很淡也算⋯沒有感覺也可以寫「空白」。'],
+      ['narr','全場安靜下來，有班員眼眶紅了，低頭書寫。'],
+    ],
+    challenge:{ by:'you', type:'multi', q:'這段書寫時間，你「該做」哪些事？',
+      items:[
+        {t:'安靜坐在一旁，默默觀察班員的情緒', ok:true,  f:'什麼故事觸動了他——那就是日後成全的線索。(p8)'},
+        {t:'不打擾、也不說話', ok:true,  f:'書寫類活動禁止打擾班員，小班長也不要說話。(p8)'},
+        {t:'自己也看影片哭到低頭寫自己的家書', ok:false, f:'手冊特別提醒：不要自己看得淚眼花花。你的任務是觀察班員。'},
+        {t:'輕聲走動，提醒大家「要認真寫喔」', ok:false, f:'地雷！這一刻的安靜很珍貴，你一走動就打斷了。'},
+      ],
+      card:{txt:'書寫不打擾・觀察班員情緒', src:'手冊 p.8'} } },
+
+  { en:'The Hard Question', title:'第一天・下課',
+    script:[
+      ['narr','下課，班員托著腮，一臉疑惑湊過來。'],
+      ['ban','欸⋯那個仙佛，是不是你們安排好的人演的啊？'],
+      ['narr','你心裡一緊——其實你也沒那麼確定。'],
+    ],
+    challenge:{ by:'you', type:'single', q:'你怎麼回？',
+      options:[
+        {t:'憑印象掰一套很玄的說法，先唬過去。', v:'bad', s:4, f:'地雷。掰錯了之後更難收。不隨便承諾、不懂不亂答，是小班長的誠信。(p1)'},
+        {t:'「這問題問得好！走，我帶你一起去問點傳師。」', v:'good', s:20, f:'正解。不懂就帶班員去找對的人——帶到點傳師面前，比你自己轉述更實在，也讓班員覺得被重視。(p1、p5)'},
+        {t:'尷尬地說「我也不知道」然後趕快換話題。', v:'ok', s:10, f:'「我不知道」沒關係，但別句點它。帶他去問點傳師，話題就接住了。(p1)'},
+      ],
+      card:{txt:'不隨便承諾・帶班員去問點傳師', src:'手冊 p.1、p.5'} } },
+
+  { en:'She Wants to Leave', title:'第一天・午休',
+    script:[
+      ['narr','午休時，班員低著頭，小聲跟你說——'],
+      ['ban','這跟我想的不一樣⋯我想先回家，不參加了。'],
+    ],
+    challenge:{ by:'you', type:'single', q:'你的第一步是？',
+      options:[
+        {t:'她想走就讓她走，不然很尷尬。', v:'bad', s:4, f:'沒了解原因、沒回報就放人，是失職。很多班員只是一時情緒。(p5)'},
+        {t:'先穩住、了解原因，求助資深小班長，回報主領班同意後才協助離開。', v:'good', s:20, f:'正解。SOP：①求助資深小班長 ②了解原因並勸解 ③回報主領班同意才能走。回報流程就是你的後盾。(p5)'},
+        {t:'用力留人：「不行啦，一定要留下來！」', v:'bad', s:6, f:'越強勢，班員越想逃。越強勢的人越要溫柔對待；默默陪伴、不反駁、不強迫。(p4–5)'},
+      ],
+      card:{txt:'遇狀況先回報・越強勢越溫柔', src:'手冊 p.4–5'} } },
+
+  { en:'The Ceremony', title:'仙佛開沙・慈悲臨壇',
+    script:[
+      ['narr','仙佛慈悲臨壇。隊上有三位小班長，現場一下子忙了起來。'],
+      ['bz','快！有人要抄名字、有人排順序⋯還有班員在旁邊等得發慌！'],
+    ],
+    challenge:{ by:'bz', type:'multi', q:'這時三位小班長要分工做哪些事？',
+      items:[
+        {t:'依序抄十個名字，交給台上打字人員', ok:true,  f:'仙佛慈悲時務必分工合作。(p5)'},
+        {t:'把班員照螢幕上的名字順序排好', ok:true,  f:'讓流程順暢、不卡關。(p5)'},
+        {t:'陪還沒被慈悲的班員，介紹仙佛的故事', ok:true,  f:'利用時間，不讓任何人被晾在一邊。(p5)'},
+        {t:'結束後帶班員向仙佛五鞠躬再回座', ok:true,  f:'慈悲結束的收尾，別忘了。(p5)'},
+        {t:'三個人一起擠到台前看慈悲', ok:false, f:'地雷！小班長擠前面，後面等待的班員就沒人顧。分工，才是慈悲。'},
+      ],
+      card:{txt:'仙佛開沙務必分工合作', src:'手冊 p.5'} } },
+
+  { en:'The Invitation', title:'第二天・成全',
+    script:[
+      ['narr','兩天快結束了。這個班員跟你特別聊得來，你知道她喜歡拍照、也想多交朋友。'],
+      ['ban','這兩天⋯其實比我想的好玩欸。<span class="stagedir">（笑）</span>'],
+      ['narr','下課鐘響，大家開始收行李。這是你最後、也最關鍵的一步。'],
+    ],
+    challenge:{ by:'you', type:'single', q:'分別前，你把握機會做什麼？',
+      options:[
+        {t:'笑著說「有空再來玩喔！」然後揮手道別。', v:'bad', s:4, f:'地雷。空泛的「有空再來」＝再也不見。沒有具體邀約，兩天的陪伴就斷在這裡。'},
+        {t:'給她明確的下一步：「我們週一、週三有進階班，最近還有開伙、大典，也可以一起來護持道場，我帶你！」', v:'good', s:20, f:'正解——整場任務的終點。邀約要<b>具體、有日期、有名字</b>：週一／週三進階班、最近的開伙或大典、一起護持道場，再用她的興趣（拍照、交朋友）接住。成全不是感動，是給她一個「下次再來」的理由。(p13)'},
+        {t:'加了 line，想說她有興趣再主動敲我。', v:'ok', s:10, f:'加 line 只是開始。主動約——直接報週一／週三進階班或最近的開伙、大典，才是成全。你不約，她九成不會自己回來。(p13)'},
+      ],
+      card:{txt:'具體邀約：進階班・開伙/大典・護持道場', src:'手冊 p.13'} } },
+];
+
+const MAX = SCENES.length*20;
+const MOODS=[[0,'😢'],[0.5,'😶'],[0.7,'🙂'],[0.85,'😊'],[0.96,'🥰']];
+const $ = id => document.getElementById(id);
+const state = {i:0, line:0, score:0};
+
+function show(sec){ ['start','stage-sec','end'].forEach(s=>$(s).hidden = s!==sec); window.scrollTo(0,0); }
+function moodFor(r){ let m='😢'; for(const [th,e] of MOODS){ if(r>=th) m=e; } return m; }
+function updateHud(){
+  const maxSoFar = state.i*20 || 1;
+  const ratio = state.i===0 ? 0.7 : state.score/maxSoFar;
+  $('meterFill').style.width = Math.min(100,Math.round(ratio*100))+'%';
+  $('pct').textContent = state.i===0 ? '—' : Math.round(Math.min(1,ratio)*100)+'%';
+  $('mood').textContent = state.i===0 ? '🙂' : moodFor(ratio);
+}
+
+function stageHTML(cid){
+  const c=CHARS[cid];
+  const inner = (cid==='narr'||!c.img) ? `<div class="pf-emoji">${c.icon}</div>` : `<img src="${c.img}" alt="${c.nm}">`;
+  return `<div class="stage"><span class="spark s1">✦</span><span class="spark s2">♡</span><div class="pf" style="--ac:${c.color}">${inner}</div></div>`;
+}
+function talkTop(cid){
+  const c=CHARS[cid];
+  return `<div class="talk" id="talk"><div class="nametab" style="--ac:${c.color}">${c.nm}<small>${c.ro}</small></div><div id="talkbody">`;
+}
+
+function renderScene(){
+  const sc=SCENES[state.i];
+  $('qCur').textContent=state.i+1; $('qTot').textContent=SCENES.length;
+  $('chEn').textContent=sc.en; $('chTitle').textContent=sc.title;
+  state.line=0; updateHud(); renderLine();
+}
+function renderLine(){
+  const sc=SCENES[state.i];
+  const [cid,text]=sc.script[state.line];
+  const last=state.line===sc.script.length-1;
+  $('vn').innerHTML = stageHTML(cid)+talkTop(cid)+
+    `<div class="dialog">${text}</div><button class="cont" id="contBtn">${last?'看看現場 ▸':'繼續 ▸'}</button></div></div>`;
+  $('contBtn').onclick=()=>{ if(last) renderChallenge(); else { state.line++; renderLine(); } };
+}
+
+function renderChallenge(){
+  const ch=SCENES[state.i].challenge;
+  if(ch.type==='single') renderSingle(ch); else renderMulti(ch);
+}
+function renderSingle(ch){
+  const keys=['A','B','C','D'];
+  $('vn').innerHTML = stageHTML(ch.by)+talkTop(ch.by)+
+    `<div class="qtag">⚔️ 做出選擇</div><div class="q">${ch.q}</div><div class="choices" id="choices"></div></div></div>`;
+  const box=$('choices');
+  ch.options.forEach((o,idx)=>{
+    const b=document.createElement('button'); b.className='choice';
+    b.innerHTML=`<span class="key">${keys[idx]}</span>${o.t}`;
+    b.onclick=()=>pickSingle(ch,idx); box.appendChild(b);
+  });
+}
+function pickSingle(ch,idx){
+  const o=ch.options[idx]; state.score+=o.s;
+  const box=$('choices'); box.classList.add('locked');
+  [...box.children].forEach((b,i)=>{ b.onclick=null; if(i===idx) b.classList.add(o.v==='bad'?'bad':'good'); else b.classList.add('dim'); });
+  const vmap={good:['good','正解！'],ok:['ok','不錯，但可以更好'],bad:['bad','踩到地雷了']};
+  showFeedback(ch, vmap[o.v][0], vmap[o.v][1], o.s, `<p class="exp">${o.f}</p>`);
+}
+
+function renderMulti(ch){
+  $('vn').innerHTML = stageHTML(ch.by)+talkTop(ch.by)+
+    `<div class="qtag">☑️ 複選・勾出當下要做的每件事</div><div class="q">${ch.q}</div><div class="checks" id="checks"></div><button class="btn" id="submitBtn" disabled>送出答案 ♪</button></div></div>`;
+  const box=$('checks');
+  ch.items.forEach((it,idx)=>{
+    const lab=document.createElement('label'); lab.className='chk'; lab.dataset.i=idx;
+    lab.innerHTML=`<span class="box">✓</span><input type="checkbox"><span>${it.t}</span>`;
+    const input=lab.querySelector('input');
+    input.onchange=()=>{ lab.classList.toggle('on',input.checked);
+      $('submitBtn').disabled=![...box.querySelectorAll('input')].some(x=>x.checked); };
+    box.appendChild(lab);
+  });
+  $('submitBtn').onclick=()=>submitMulti(ch);
+}
+function submitMulti(ch){
+  const box=$('checks'); box.classList.add('locked');
+  const totalCorrect=ch.items.filter(i=>i.ok).length;
+  let hit=0,wrong=0;
+  [...box.children].forEach(lab=>{
+    const idx=+lab.dataset.i, it=ch.items[idx];
+    const picked=lab.querySelector('input').checked;
+    lab.querySelector('input').disabled=true;
+    let tag='';
+    if(it.ok&&picked){ hit++; lab.classList.add('r-hit'); tag='<span class="tag tag-hit">做對了</span>'; }
+    else if(it.ok&&!picked){ lab.classList.add('r-miss'); lab.querySelector('.box').textContent='＋'; tag='<span class="tag tag-miss">漏了！</span>'; }
+    else if(!it.ok&&picked){ wrong++; lab.classList.add('r-wrong'); lab.querySelector('.box').textContent='✕'; tag='<span class="tag tag-wrong">這是地雷</span>'; }
+    else { lab.querySelector('.box').textContent=''; lab.style.opacity='.55'; tag='<span class="tag" style="color:var(--ink2)">正確避開</span>'; }
+    lab.insertAdjacentHTML('beforeend',`<span class="note2">${tag}${it.f}</span>`);
+  });
+  let s=Math.max(0, Math.round(hit/totalCorrect*20)-wrong*3);
+  state.score+=s;
+  let vc,vt;
+  if(hit===totalCorrect&&wrong===0){ vc='good'; vt='全對！漂亮 ✨'; }
+  else if(wrong>0){ vc='bad'; vt='踩到地雷了'; }
+  else { vc='ok'; vt=`對 ${hit}/${totalCorrect}，還有漏`; }
+  $('submitBtn').remove();
+  showFeedback(ch, vc, vt, s, '');
+}
+
+function showFeedback(ch,vclass,vtext,delta,extraHTML){
+  updateHud();
+  const last=state.i===SCENES.length-1;
+  const fb=document.createElement('div'); fb.className='fb';
+  fb.innerHTML =
+    `<span class="verdict ${vclass}">${vtext}</span><span class="delta">💗 +${delta}</span>`+
+    extraHTML+
+    `<div class="card-get"><div class="ico">🎴</div><div><div class="lab">獲得心法卡</div><div class="txt">${ch.card.txt}</div><div class="src">${ch.card.src}</div></div></div>`+
+    `<button class="btn blue" id="nextBtn">${last?'看結局 ♪':'下一關 ▸'}</button>`;
+  $('talk').appendChild(fb);
+  $('nextBtn').onclick=next;
+  fb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function next(){
+  state.i++;
+  if(state.i>=SCENES.length){ renderEnd(); show('end'); }
+  else renderScene();
+}
+
+function renderEnd(){
+  const r=state.score/MAX; let badge,tier,line;
+  if(r>=0.86){ badge='🥇'; tier='金牌小班長'; line='你把九個關鍵時刻都接住了——班員決定，留下來 ♡'; }
+  else if(r>=0.62){ badge='🥈'; tier='稱職小班長'; line='班員還會再來。幾張心法卡再擦亮一點，你就更穩了！'; }
+  else { badge='🔰'; tier='複習成功'; line='正式上場前，把下面這九張心法卡，再想一遍吧。'; }
+  $('eBadge').textContent=badge; $('eTier').textContent=tier; $('eLine').textContent=line;
+  $('eScore').textContent=state.score; $('eMax').textContent=MAX;
+  const deck=$('deck'); deck.innerHTML='';
+  SCENES.forEach((s,i)=>{ const d=document.createElement('div'); d.className='mini';
+    d.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="m">${s.challenge.card.txt}<small>${s.challenge.card.src}</small></span>`;
+    deck.appendChild(d); });
+}
+
+function buildCast(){
+  const order=['ban','dcs','jsh','lan','bz'];
+  const cast=$('cast'); cast.innerHTML='';
+  order.forEach(cid=>{ const c=CHARS[cid]; const d=document.createElement('div'); d.className='c';
+    d.innerHTML=`<img class="av" style="--ac:${c.color}" src="${c.img}" alt="${c.nm}"><b>${c.nm}</b><small>${c.ro}</small>`;
+    cast.appendChild(d); });
+}
+
+function startGame(){ state.i=0; state.line=0; state.score=0; renderScene(); show('stage-sec'); }
+buildCast();
+$('startBtn').onclick=startGame;
+$('againBtn').onclick=startGame;
+</script>
+</body>
+</html>
